@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>O‘chirish</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f8;padding:50px;}
+.container{background:white;padding:30px;border-radius:12px;max-width:500px;margin:auto;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,0.1);}
+h2{color:#333;}
+button, a{padding:12px 20px;margin:10px;border:none;border-radius:10px;text-decoration:none;}
+button{background:#e53935;color:white;cursor:pointer;}
+button:hover{background:#c62828;}
+a{background:#6f00ff;color:white;}
+a:hover{background:#5600cc;}
+</style>
+</head>
+<body>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Ha, o‘chirilsin</button>
+    <a href="{% url 'phone_detail' phone.id %}">Bekor qilish</a>
+</form>
+
+
+</div>
+</body>
+</html>

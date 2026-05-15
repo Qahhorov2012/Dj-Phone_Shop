@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Kategoriya qo‘shish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    background:#f4f6f8;
+    font-family:Arial, sans-serif;
+}
+
+.nav{
+    background:#6f00ff;
+    padding:14px 20px;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+}
+
+.nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.card{
+    max-width:400px;
+    margin:60px auto;
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#6f00ff;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5600cc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="{% url 'home' %}">⬅ Home</a>
+    <span>📂 Kategoriya qo‘shish</span>
+</div>
+
+<div class="card">
+    <h2>Yangi kategoriya</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Saqlash</button>
+    </form>
+</div>
+
+</body>
+</html>

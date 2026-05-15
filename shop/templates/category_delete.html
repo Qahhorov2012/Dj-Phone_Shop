@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Kategoriyani o‘chirish</title>
+<style>
+    body { font-family: Arial; background:#f5f5f5; margin:0; padding:0; }
+    nav { background:#008000; padding:10px 20px; }
+    nav a { color:white; margin-right:15px; font-weight:bold; text-decoration:none; }
+    nav a:hover { text-decoration:underline; }
+    .container { max-width:500px; margin:50px auto; padding:20px; background:white; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); text-align:center; }
+    .btn { background:#008000; color:white; padding:7px 15px; border:none; border-radius:5px; font-weight:bold; cursor:pointer; margin:5px; }
+    .btn:hover { background:#006400; }
+    .btn-cancel { background:#ccc; color:black; }
+    .btn-cancel:hover { background:#999; }
+</style>
+</head>
+<body>
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'phone_add' %}">Telefon qo‘shish</a>
+    <a href="{% url 'category_add' %}">Kategoriya qo‘shish</a>
+    <a href="{% url 'logout' %}">Chiqish</a>
+</nav>
+<div class="container">
+<h2>Kategoriyani o‘chirish</h2>
+<p>Rostdan {{ category.name }} ni o‘chirmoqchimisiz?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn">Ha, o‘chirish</button>
+    <a href="{% url 'home' %}" class="btn btn-cancel">Bekor qilish</a>
+</form>
+</div>
+</body>
+</html>

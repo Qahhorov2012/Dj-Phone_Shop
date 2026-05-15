@@ -1,0 +1,333 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="uz">-->
+<!--<head>-->
+<!--<meta charset="UTF-8">-->
+<!--<title>{{ phone.name }}</title>-->
+<!--<meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--<style>-->
+<!--body{background:#f4f6f8;font-family:Arial,sans-serif;margin:0;padding:0;}-->
+<!--.navbar{background:#6f00ff;padding:16px;color:white;}-->
+<!--.navbar a{color:white;text-decoration:none;font-weight:bold;}-->
+<!--.container{max-width:1000px;margin:30px auto;padding:20px;background:white;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.1);}-->
+<!--.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}-->
+<!--.detail-img img{width:100%;height:400px;object-fit:cover;border-radius:12px;}-->
+<!--.detail-info h2{margin-top:0;font-size:28px;color:#333;}-->
+<!--.price{color:#6f00ff;font-size:22px;font-weight:bold;margin:10px 0;}-->
+<!--.desc{margin:15px 0;font-size:16px;line-height:1.6;color:#555;}-->
+<!--.btn-group{margin-top:20px;}-->
+<!--.btn{display:inline-block;padding:12px 20px;background:#6f00ff;color:white;border-radius:12px;text-decoration:none;font-weight:bold;margin-right:10px;}-->
+<!--.btn:hover{background:#5600cc;}-->
+<!--@media(max-width:768px){-->
+<!--    .detail-grid{grid-template-columns:1fr;}-->
+<!--    .detail-img img{height:250px;}-->
+<!--}-->
+<!--</style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="navbar">-->
+<!--    <a href="{% url 'home' %}">⬅ Home</a>-->
+<!--</div>-->
+
+<!--<div class="container">-->
+<!--    <div class="detail-grid">-->
+<!--        <div class="detail-img">-->
+<!--            {% if phone.image %}-->
+<!--                <img src="{{ phone.image.url }}">-->
+<!--            {% endif %}-->
+<!--        </div>-->
+<!--        <div class="detail-info">-->
+<!--            <h2>{{ phone.name }}</h2>-->
+<!--            <div class="price">{{ phone.price }} so‘m</div>-->
+<!--            <p class="desc">{{ phone.description }}</p>-->
+<!--            <p><b>Kategoriya:</b> {{ phone.category.name }}</p>-->
+
+<!--            {% if user.is_staff %}-->
+<!--            <div class="btn-group">-->
+<!--&lt;!&ndash;                <a class="btn" href="{% url 'phone_update' phone.id %}">✏️ Tahrirlash</a>&ndash;&gt;-->
+<!--&lt;!&ndash;                <a class="btn" href="{% url 'phone_delete' phone.id %}">🗑 O‘chirish</a>&ndash;&gt;-->
+
+<!--            </div>-->
+<!--            {% endif %}-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--</body>-->
+<!--</html>-->
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="uz">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>{{ phone.name }}</title>-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--<style>-->
+<!--body{background:#f4f6f8;font-family:Arial,sans-serif;margin:0;padding:0;}-->
+<!--.navbar{background:#6f00ff;padding:16px;color:white;}-->
+<!--.navbar a{color:white;text-decoration:none;font-weight:bold;}-->
+<!--.container{max-width:1000px;margin:30px auto;padding:20px;background:white;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.1);}-->
+<!--.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}-->
+<!--.detail-img img{width:100%;height:400px;object-fit:cover;border-radius:12px;}-->
+<!--.detail-info h2{margin-top:0;font-size:28px;color:#333;}-->
+<!--.price{color:#6f00ff;font-size:22px;font-weight:bold;margin:10px 0;}-->
+<!--.desc{margin:15px 0;font-size:16px;line-height:1.6;color:#555;}-->
+<!--.btn-group{margin-top:20px;}-->
+<!--.btn{display:inline-block;padding:12px 20px;background:#6f00ff;color:white;border-radius:12px;text-decoration:none;font-weight:bold;margin-right:10px;}-->
+<!--.btn:hover{background:#5600cc;}-->
+<!--@media(max-width:768px){-->
+<!--    .detail-grid{grid-template-columns:1fr;}-->
+<!--    .detail-img img{height:250px;}-->
+<!--}-->
+<!--</style>-->
+<!--</head>-->
+<!--<body>-->
+
+
+<!--    <a href="{% url 'home' %}">⬅ Home</a>-->
+
+<!--<div class="container">-->
+<!--    <div class="detail-grid">-->
+<!--        <div class="detail-img">-->
+<!--            {% if phone.image %}-->
+<!--                <img src="{{ phone.image.url }}">-->
+<!--            {% endif %}-->
+<!--        </div>-->
+<!--        <div class="detail-info">-->
+<!--            <h2>{{ phone.name }}</h2>-->
+<!--            <div class="price">{{ phone.price }} so‘m</div>-->
+<!--            <p class="desc">{{ phone.description }}</p>-->
+<!--            <p><b>Kategoriya:</b> {{ phone.category.name }}</p>-->
+
+<!--            {% if user.is_staff %}-->
+<!--            <div class="btn-group">-->
+<!--&lt;!&ndash;                <a class="btn" href="{% url 'phone_update' phone.id %}">✏️ Tahrirlash</a>&ndash;&gt;-->
+<!--&lt;!&ndash;                <a class="btn" href="{% url 'phone_delete' phone.id %}">🗑 O‘chirish</a>&ndash;&gt;-->
+
+<!--            </div>-->
+<!--            {% endif %}-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<hr>-->
+<!--<h3>⭐ Baholash va komment yozish</h3>-->
+
+
+<!--<form method="POST">-->
+<!--    {% csrf_token %}-->
+
+<!--    <input type="text" name="name" placeholder="Ismingiz" required-->
+<!--           style="padding:10px;width:100%;margin-bottom:10px;">-->
+
+<!--    <select name="rating" required style="padding:10px;width:100%;margin-bottom:10px;">-->
+<!--        <option value="">Baholash</option>-->
+<!--        <option value="5">⭐⭐⭐⭐⭐ (5)</option>-->
+<!--        <option value="4">⭐⭐⭐⭐ (4)</option>-->
+<!--        <option value="3">⭐⭐⭐ (3)</option>-->
+<!--        <option value="2">⭐⭐ (2)</option>-->
+<!--        <option value="1">⭐ (1)</option>-->
+<!--    </select>-->
+
+<!--    <textarea name="comment" placeholder="Komment yozing..." required-->
+<!--              style="padding:10px;width:100%;height:100px;"></textarea>-->
+
+<!--    <br><br>-->
+<!--    <button type="submit" style="-->
+<!--        padding:12px 20px;-->
+<!--        background:#6f00ff;-->
+<!--        color:white;-->
+<!--        border:none;-->
+<!--        border-radius:10px;-->
+<!--        font-size:16px;-->
+<!--        cursor:pointer;-->
+<!--    ">-->
+<!--        Yuborish-->
+<!--    </button>-->
+<!--</form>-->
+
+<!--<hr>-->
+
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>{{ phone.name }}</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f5f6fa;
+    color:#333;
+}
+
+.container{
+    max-width:900px;
+    margin:30px auto;
+    background:#fff;
+    border-radius:16px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+a.back{
+    text-decoration:none;
+    color:#555;
+    font-weight:600;
+    display:inline-block;
+    margin-bottom:20px;
+}
+
+.product{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    align-items:center;
+}
+
+.product img{
+    width:100%;
+    max-width:700px;      /* 🔑 kattaro bo‘ldi */
+    height:500px;         /* 🔑 balandlik ham kattaroq */
+    object-fit:contain;   /* rasm kesilmaydi */
+    border-radius:16px;
+    background:#f2f2f2;
+}
+
+.info{
+    width:100%;
+    text-align:center;
+}
+
+.info h1{
+    margin-top:0;
+    font-size:28px;
+}
+
+.info .price{
+    font-size:24px;
+    font-weight:700;
+    color:#6f00ff;
+    margin:10px 0;
+}
+
+.info .desc{
+    line-height:1.6;
+    color:#555;
+}
+
+.section{
+    margin-top:40px;
+}
+
+.section h3{
+    margin-bottom:15px;
+    text-align:center;
+}
+
+/* Review cards */
+.review{
+    border:1px solid #eee;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:12px;
+}
+
+.review b{
+    color:#222;
+}
+
+.review small{
+    color:#888;
+}
+
+/* Review form */
+.review-form input,
+.review-form select,
+.review-form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+.review-form button{
+    padding:12px 22px;
+    background:#6f00ff;
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.review-form button:hover{
+    opacity:.9;
+}
+
+@media(max-width:768px){
+    .container{
+        margin:15px;
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'home' %}" class="back">⬅ Home</a>
+
+    <!-- 📱 RASM -->
+    <div class="product">
+        {% if phone.image %}
+            <img src="{{ phone.image.url }}">
+        {% endif %}
+    </div>
+
+    <!-- ℹ️ TELEFON MA’LUMOTLARI -->
+    <div class="info">
+        <h1>{{ phone.name }}</h1>
+        <div class="price">{{ phone.price }} so'm</div>
+        <p class="desc">{{ phone.description }}</p>
+    </div>
+
+    <!-- ⭐ BAHOLASH + KOMMENT FORMASI -->
+    <div class="section">
+        <h3>⭐ Baholash va komment</h3>
+
+        <form method="POST" class="review-form">
+            {% csrf_token %}
+            <input name="name" placeholder="Ismingiz" required>
+
+            <select name="rating" required>
+                <option value="">Baholash</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="1">⭐</option>
+            </select>
+
+            <textarea name="comment" placeholder="Komment yozing..." required></textarea>
+
+            <button type="submit">Yuborish</button>
+        </form>
+    </div>
+
+    <!-- 💬 YOZILGAN KOMMENTLAR -->
+
+
+</div>
+
+</body>
+</html>
